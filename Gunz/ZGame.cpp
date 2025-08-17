@@ -515,6 +515,7 @@ ZGame::ZGame()
 ZGame::~ZGame()
 {
 	delete m_pGameAction;
+	delete DmgCounter;
 	g_SnowTownParticleSystem.Destroy();
 	RSnowParticle::Release();
 }
@@ -909,7 +910,7 @@ void ZGame::Update(float fElapsed)
 	m_GameTimer.UpdateTick(timeGetTime());
 	//	m_fTime+=fElapsed;
 	m_fTime.Set_CheckCrc(m_fTime.Ref() + fElapsed);
-	m_fTime.ShiftHeapPos();
+	// m_fTime.ShiftHeapPos(); // This is a major performance issue, causing a new/delete every frame.
 	m_bReplaying.ShiftHeapPos_CheckCrc();
 	//	AdjustGlobalTime();
 

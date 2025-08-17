@@ -141,6 +141,7 @@ void MMatchObject::FreePlayerWarsInfo()
 {
 	if (m_pPlayerWarsCharInfo)
 	{
+		delete m_pPlayerWarsCharInfo;
 		m_pPlayerWarsCharInfo = NULL;
 	}
 }

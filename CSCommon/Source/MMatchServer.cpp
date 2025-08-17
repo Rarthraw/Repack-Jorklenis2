@@ -152,8 +152,8 @@ void CopyCharInfoForTrans(MTD_CharInfo* pDest, MMatchCharInfo* pSrcCharInfo, MMa
 
 	if (pSrcCharInfo)
 	{
-		strcpy(pDest->szName, pSrcCharInfo->m_szName);
-		strcpy(pDest->szClanName, pSrcCharInfo->m_ClanInfo.m_szClanName);
+		strcpy_s(pDest->szName, sizeof(pDest->szName), pSrcCharInfo->m_szName);
+		strcpy_s(pDest->szClanName, sizeof(pDest->szClanName), pSrcCharInfo->m_ClanInfo.m_szClanName);
 
 		pDest->nClanGrade = pSrcCharInfo->m_ClanInfo.m_nGrade;
 		pDest->nClanContPoint = pSrcCharInfo->m_ClanInfo.m_nContPoint;
@@ -233,8 +233,8 @@ void CopyCharInfoDetailForTrans(MTD_CharInfo_Detail* pDest, MMatchCharInfo* pSrc
 
 	if (pSrcCharInfo)
 	{
-		strcpy(pDest->szName, pSrcCharInfo->m_szName);
-		strcpy(pDest->szClanName, pSrcCharInfo->m_ClanInfo.m_szClanName);
+		strcpy_s(pDest->szName, sizeof(pDest->szName), pSrcCharInfo->m_szName);
+		strcpy_s(pDest->szClanName, sizeof(pDest->szClanName), pSrcCharInfo->m_ClanInfo.m_szClanName);
 		pDest->nClanGrade = pSrcCharInfo->m_ClanInfo.m_nGrade;
 		pDest->nClanContPoint = pSrcCharInfo->m_ClanInfo.m_nContPoint;
 
@@ -2386,9 +2386,9 @@ bool MMatchServer::CheckBridgeFault()
 void MMatchServer::OnServerAnnounce(const char* szChat)
 {
 	char szTit[256];
-	strcpy(szTit, szChat);
+	strcpy_s(szTit, sizeof(szTit), szChat);
 	char szMsg[256];
-	strcpy(szMsg, "SERVER");
+	strcpy_s(szMsg, sizeof(szMsg), "SERVER");
 	MCommand* pCmd = CreateCommand(MC_ADMIN_WALL, MUID(0, 0));
 	pCmd->AddParameter(new MCmdParamUID(MUID(0, 0)));
 	pCmd->AddParameter(new MCmdParamStr(szTit));
@@ -2402,7 +2402,7 @@ void MMatchServer::OnAdminWall(const MUID& uid, const char* szChat, const char* 
 	if (pObj == NULL) return;
 	if (!IsAdminGrade(pObj) || !pObj->GetCharInfo() || !pObj->GetAccountInfo()) return;
 	char szTit[256];
-	strcpy(szTit, szChat);
+	strcpy_s(szTit, sizeof(szTit), szChat);
 
 	MCommand* pCmd = CreateCommand(MC_ADMIN_WALL, MUID(0, 0));
 	pCmd->AddParameter(new MCmdParamUID(uid));

@@ -276,8 +276,8 @@ bool MAsyncDBJob_InsertGameLog::Input(const unsigned int nMasterCID, const char*
 {
 	m_nMasterCID = nMasterCID;
 
-	strcpy(m_szMap, szMap);
-	strcpy(m_szGameType, szGameType);
+	strcpy_s(m_szMap, sizeof(m_szMap), szMap);
+	strcpy_s(m_szGameType, sizeof(m_szGameType), szGameType);
 
 	return true;
 }
@@ -325,7 +325,7 @@ bool MAsyncDBJob_CreateClan::Input(const TCHAR* szClanName,
 #endif // !_2PCLAN
 									)
 {
-	strcpy(m_szClanName, szClanName);
+	strcpy_s(m_szClanName, sizeof(m_szClanName), szClanName);
 	m_nMasterCID = nMasterCID;
 #ifndef _2PCLAN
 	m_nMember1CID = nMember1CID;
@@ -365,7 +365,7 @@ void MAsyncDBJob_ExpelClanMember::Run(void* pContext)
 bool MAsyncDBJob_ExpelClanMember::Input(const MUID& uidAdmin, int nCLID, int nClanGrade, const char* szTarMember)
 {
 	m_uidAdmin = uidAdmin;
-	strcpy(m_szTarMember, szTarMember);
+	strcpy_s(m_szTarMember, sizeof(m_szTarMember), szTarMember);
 	m_nCLID = nCLID;
 	m_nClanGrade = nClanGrade;
 
@@ -395,7 +395,7 @@ bool MAsyncDBJob_InsertQuestGameLog::Input( const char* pszStageName,
 	if( 0 == pQGameLogInfoMgr )
 		return false;
 
-	strcpy( m_szStageName, pszStageName );
+	strcpy_s( m_szStageName, sizeof(m_szStageName), pszStageName );
 
 	m_nScenarioID				= nScenarioID;
 	m_nMasterCID				= nMasterCID;

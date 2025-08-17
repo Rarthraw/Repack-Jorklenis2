@@ -843,7 +843,7 @@ public:
 	const MUID& GetAgentUID()		{ return m_uidAgent; }
 	void SetAgentUID(const MUID& uidAgent)	{ m_uidAgent = uidAgent; }
 
-	void SetPeerAddr(DWORD dwIP, char* szIP, unsigned short nPort)	{ m_dwIP=dwIP; strcpy(m_szIP, szIP); m_nPort = nPort; }
+	void SetPeerAddr(DWORD dwIP, char* szIP, unsigned short nPort)	{ m_dwIP=dwIP; strcpy_s(m_szIP, sizeof(m_szIP), szIP); m_nPort = nPort; }
 	DWORD GetIP()					{ return m_dwIP; }
 	char* GetIPString()				{ return m_szIP; }
 	unsigned short GetPort()		{ return m_nPort; }

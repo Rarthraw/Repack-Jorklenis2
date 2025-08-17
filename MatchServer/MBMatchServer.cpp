@@ -1139,7 +1139,9 @@ void MBMatchServer::SafePushMonitorUDP( const DWORD dwIP, const WORD wPort, cons
 bool MBMatchServer::SendMonitorUDP(const DWORD dwIP, const USHORT nPort, const string& strMonitorCommand)
 {
 	char* szMonitorCommand;
-	szMonitorCommand = new char[ strMonitorCommand.length() ];
-	strncpy( szMonitorCommand, strMonitorCommand.c_str(), strMonitorCommand.length() );
-	return m_SafeUDP.Send(dwIP, nPort, szMonitorCommand, static_cast<DWORD>(strMonitorCommand.length()));
+	szMonitorCommand = new char[ strMonitorCommand.length() + 1 ];
+	strncpy_s( szMonitorCommand, strMonitorCommand.length() + 1, strMonitorCommand.c_str(), strMonitorCommand.length() );
+	bool bResult = m_SafeUDP.Send(dwIP, nPort, szMonitorCommand, static_cast<DWORD>(strMonitorCommand.length()));
+	delete[] szMonitorCommand;
+	return bResult;
 }

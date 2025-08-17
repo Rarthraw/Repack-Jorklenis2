@@ -36,8 +36,8 @@ public:
 	void SetTranslation(const MVector3& trans);
 	void SetInverseTranslation( const MVector3& trans);
 	MVector3 GetTranslation() const;
-	void SetRotationRadians( const MVector3& rotation);
 	void SetRotationDegrees( const MVector3& rotation);
+	void SetRotationRadians( const MVector3& rotation);
 	void SetScale( const MVector3& scale);
 	void TransformVect( MVector3& vect) const;
 	void TransformVect( const MVector3& in, MVector3& out) const;
@@ -178,12 +178,12 @@ inline MVector3 MMatrix::GetTranslation() const
 	return MVector3(_41, _42, _43);
 }
 
-inline void MMatrix::SetRotationRadians( const MVector3& rotation)
+inline void MMatrix::SetRotationDegrees( const MVector3& rotation)
 {
-	SetRotationDegrees( rotation * (float)3.1415926535897932384626433832795 / 180.0 );
+	SetRotationRadians( rotation * (float)3.1415926535897932384626433832795 / 180.0 );
 }
 
-inline void MMatrix::SetRotationDegrees( const MVector3& rotation)
+inline void MMatrix::SetRotationRadians( const MVector3& rotation)
 {
 	double cr = cos( rotation.x );
 	double sr = sin( rotation.x );

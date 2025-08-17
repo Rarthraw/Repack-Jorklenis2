@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GlobalTypes.h"
+#include <Windows.h>
 
 extern u64 (*GetGlobalTimeMS)();
 float GetGlobalTime();
@@ -18,10 +19,8 @@ public:
 		i32 tv_usec;
 	};
 
-	MTime() {
-		m = 2147483647; q = 127773; a = 16807; r = 2836;
-		seed = static_cast<u32>(GetGlobalTimeMS());
-	}
+	MTime();
+	~MTime();
 	u32 Random();
 	int MakeNumber(int nFrom, int nTo);
 	static void GetTime(MTime::timeval *t);
@@ -34,4 +33,5 @@ private:
 	u32	a;
 	u32	r;
 	u32	seed;
+	CRITICAL_SECTION m_cs;
 };
