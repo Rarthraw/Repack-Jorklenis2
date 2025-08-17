@@ -61,15 +61,15 @@
 #include "SControl.h"
 #endif // _MSC_VER < 1900
 
-// ¸Ş¸ğ¸® Ä§¹üÀ» Ã£±âÀ§ÇØ¼­ ´ÙÀ½À» define ÇØÁØ´Ù. debug ¸ğµå¿¡¼­¸¸ »ç¿ë°¡´ÉÇÏ´Ù
+// ë©”ëª¨ë¦¬ ì¹¨ë²”ì„ ì°¾ê¸°ìœ„í•´ì„œ ë‹¤ìŒì„ define í•´ì¤€ë‹¤. debug ëª¨ë“œì—ì„œë§Œ ì‚¬ìš©ê°€ëŠ¥í•˜ë‹¤
 //#define _CHECK_MEMORY_CORRUPTION
 
-#define DEFAULT_REQUEST_UID_SIZE		4200000000	///< UID ÇÒ´ç ¿äÃ» ±âº» ´ÜÀ§
-#define DEFAULT_REQUEST_UID_SPARE_SIZE	10000		///< UID ³²Àº °¹¼ö
+#define DEFAULT_REQUEST_UID_SIZE		4200000000	///< UID í• ë‹¹ ìš”ì²­ ê¸°ë³¸ ë‹¨ìœ„
+#define DEFAULT_REQUEST_UID_SPARE_SIZE	10000		///< UID ë‚¨ì€ ê°¯ìˆ˜
 #define DEFAULT_ASYNCPROXY_THREADPOOL	6
 #define MAXUSER_WEIGHT					30
 
-#define MAX_DB_QUERY_COUNT_OUT			5		// Äõ¸®°¡ 5¹øÀÌ»ó ½ÇÆĞÇÏ¸é Shutdown
+#define MAX_DB_QUERY_COUNT_OUT			5		// ì¿¼ë¦¬ê°€ 5ë²ˆì´ìƒ ì‹¤íŒ¨í•˜ë©´ Shutdown
 
 
 #define MATCHSERVER_DEFAULT_UDP_PORT	7777
@@ -254,11 +254,11 @@ void CopyCharInfoDetailForTrans(MTD_CharInfo_Detail* pDest, MMatchCharInfo* pSrc
 
 		unsigned long int nNowTime = MMatchServer::GetInstance()->GetTickTime();
 
-		// Á¢¼Ó½Ã°£
+		// ì ‘ì†ì‹œê°„
 		pDest->nConnPlayTimeSec = MGetTimeDistance(pSrcCharInfo->m_nConnTime, nNowTime) / 1000;
 		pDest->nTotalPlayTimeSec = pDest->nConnPlayTimeSec + pSrcCharInfo->m_nTotalPlayTimeSec;
 
-		// ¾ÆÀÌÅÛ¼Â
+		// ì•„ì´í…œì…‹
 		for (int i = 0; i < MMCIP_END; i++) {
 			if (pSrcCharInfo->m_EquipedItem.IsEmpty(MMatchCharItemParts(i))) {
 				pDest->nEquipedItemDesc[i] = 0;
@@ -284,7 +284,7 @@ void CopyCharInfoDetailForTrans(MTD_CharInfo_Detail* pDest, MMatchCharInfo* pSrc
 
 	pDest->nClanCLID = pSrcCharInfo->m_ClanInfo.m_nClanID;
 }
-//¹öÇÁÁ¤º¸ÀÓ½ÃÁÖ¼® 
+//ë²„í”„ì •ë³´ì„ì‹œì£¼ì„ 
 /*
 void CopyCharBuffInfoForTrans(MTD_CharBuffInfo* pDest, MMatchCharInfo* pSrcCharInfo, MMatchObject* pSrcObject)
 {
@@ -370,10 +370,10 @@ MMatchServer::MMatchServer(void) : m_pScheduler(0), m_pDTMgr(new MMatchDuelTourn
 
 	// m_pScheduler = 0;
 
-	// ½ºÆ®¸µ ¸®¼Ò½º´Â Á¦ÀÏ ¸ÕÀú ÀÎ½ºÅÏ½º¸¦ »ı¼ºÇØ³ö¾ß ÇÑ´Ù.
+	// ìŠ¤íŠ¸ë§ ë¦¬ì†ŒìŠ¤ëŠ” ì œì¼ ë¨¼ì € ì¸ìŠ¤í„´ìŠ¤ë¥¼ ìƒì„±í•´ë†”ì•¼ í•œë‹¤.
 	MMatchStringResManager::MakeInstance();
 
-	// Æ÷ÀÎÅÍ Ä§¹ü µğ¹ö±×ÄÚµå
+	// í¬ì¸í„° ì¹¨ë²” ë””ë²„ê·¸ì½”ë“œ
 	m_checkMemory1 = m_checkMemory2 = m_checkMemory3 = m_checkMemory4 = m_checkMemory5 = m_checkMemory6 =
 		m_checkMemory7 = m_checkMemory8 = m_checkMemory9 = m_checkMemory10 = m_checkMemory11 = m_checkMemory12 =
 		m_checkMemory13 = m_checkMemory14 = m_checkMemory15 = m_checkMemory16 = m_checkMemory17 = m_checkMemory18 =
@@ -444,7 +444,7 @@ bool MMatchServer::LoadInitFile()
 	}
 
 	if (!InitLocale()){
-		LOG(LOG_PROG, "Locale ¼³Á¤ ½ÇÆĞ.\n");
+		LOG(LOG_PROG, "Locale ì„¤ì • ì‹¤íŒ¨.\n");
 		return false;
 	}
 	if (!MMatchRuleDropGunGame::InitDropGunGameListMgr())
@@ -453,7 +453,7 @@ bool MMatchServer::LoadInitFile()
 		return false;
 	}
 
-	// Á¦ÇÑ¸Ê¼­¹öÀÏ °æ¿ì ÇÃ·¹ÀÌ°¡´ÉÇÑ ¸Ê È­¸é¿¡ Ãâ·Â
+	// ì œí•œë§µì„œë²„ì¼ ê²½ìš° í”Œë ˆì´ê°€ëŠ¥í•œ ë§µ í™”ë©´ì— ì¶œë ¥
 	if (MGetServerConfig()->IsResMap())
 	{
 		char szText[512];
@@ -541,7 +541,7 @@ bool MMatchServer::LoadInitFile()
 
 	InitItemCRC32Cache();
 
-	//kimyhwan todok ÀÏ´Ü Á¦°ÅÇÏ¿´½À´Ï´Ù
+	//kimyhwan todok ì¼ë‹¨ ì œê±°í•˜ì˜€ìŠµë‹ˆë‹¤
 	//if( !MGetMatchBuffDescMgr()->ReadXml(FILENAME_BUFF_DESC) )
 	//{
 	//	Log(LOG_PROG, "Read Buff Descriptor Failed\n");
@@ -619,7 +619,7 @@ bool MMatchServer::LoadInitFile()
 
 void MMatchServer::InitItemCRC32Cache()
 {
-	// ÀüÇô »ç¿ëÇÏÁö ¾Ê´Â°Å¶ó ÁÖ¼®Ã³¸®
+	// ì „í˜€ ì‚¬ìš©í•˜ì§€ ì•ŠëŠ”ê±°ë¼ ì£¼ì„ì²˜ë¦¬
 	/*	MMatchItemDescMgr::iterator it = MGetMatchItemDescMgr()->begin();
 	MMatchItemDescMgr::const_iterator end = MGetMatchItemDescMgr()->end();
 	MMatchItemDesc* pItemDesc = NULL;
@@ -824,7 +824,7 @@ bool MMatchServer::Create(int nPort)
 	srand(timeGetTime());
 
 	m_NextUseUID.SetZero();
-	m_NextUseUID.Increase(10);	// 10 ¾Æ·¡ÀÇ UID´Â »ç¿ë¾ÈÇÔ
+	m_NextUseUID.Increase(10);	// 10 ì•„ë˜ì˜ UIDëŠ” ì‚¬ìš©ì•ˆí•¨
 
 	SetupRCPLog(RcpLog);
 	// #ifdef _DEBUG
@@ -846,7 +846,7 @@ bool MMatchServer::Create(int nPort)
 	m_AsyncProxy.Create(DEFAULT_ASYNCPROXY_THREADPOOL);
 	m_Admin.Create(this);
 
-	// µğºñ¿¡ ÃÖ´ë Á¢¼ÓÀÎ¿ø ¾÷µ¥ÀÌÆ®
+	// ë””ë¹„ì— ìµœëŒ€ ì ‘ì†ì¸ì› ì—…ë°ì´íŠ¸
 	m_MatchDBMgr.UpdateServerInfo(MGetServerConfig()->GetServerID()
 		, MGetServerConfig()->GetMaxUser()
 		, MGetServerConfig()->GetServerName());
@@ -858,9 +858,9 @@ bool MMatchServer::Create(int nPort)
 	}
 
 
-	MGetServerStatusSingleton()->Create(this);			///< ¼­¹ö »óÅÂ º¸¿©ÁÖ´Â Å¬·¡½º ÃÊ±âÈ­
+	MGetServerStatusSingleton()->Create(this);			///< ì„œë²„ ìƒíƒœ ë³´ì—¬ì£¼ëŠ” í´ë˜ìŠ¤ ì´ˆê¸°í™”
 
-	// ½ºÄÉÁì·¯ ÃÊ±âÈ­.
+	// ìŠ¤ì¼€ì¥´ëŸ¬ ì´ˆê¸°í™”.
 	if (!InitScheduler()){
 		LOG(LOG_PROG, "Match Server Scheduler Create FAILED\n");
 		return false;
@@ -897,7 +897,7 @@ bool MMatchServer::Create(int nPort)
 		return false;
 	}
 
-	// UDP networkÀº °¡Àå ¸¶Áö¸·¿¡ Init¸¦ È£ÃâÇÏ°í, °¡Àå Ã³À½ Release¸¦ È£ÃâÇÑ´Ù.
+	// UDP networkì€ ê°€ì¥ ë§ˆì§€ë§‰ì— Initë¥¼ í˜¸ì¶œí•˜ê³ , ê°€ì¥ ì²˜ìŒ Releaseë¥¼ í˜¸ì¶œí•œë‹¤.
 	m_SafeUDP.SetCustomRecvCallback(UDPSocketRecvEvent);
 
 
@@ -909,7 +909,7 @@ bool MMatchServer::Create(int nPort)
 	m_bCreated = true;
 	LOG(LOG_PROG, "Match Server Created (Port:%d)\n", nPort);
 
-	// µğ¹ö±×¿ë
+	// ë””ë²„ê·¸ìš©
 	g_PointerChecker[0].Init(NULL);
 	g_PointerChecker[1].Init(m_pScheduler);
 	g_PointerChecker[2].Init(m_pAuthBuilder);
@@ -1043,7 +1043,7 @@ void MMatchServer::OnRun(void)
 {
 	//	CheckMemoryCorruption();
 
-	/// space bar ´©¸£¸é ¸Ş¸ğ¸® Ä§¹ü ¿À·ù ³ªµµ·Ï Å×½ºÆ®ÄÚµå
+	/// space bar ëˆ„ë¥´ë©´ ë©”ëª¨ë¦¬ ì¹¨ë²” ì˜¤ë¥˜ ë‚˜ë„ë¡ í…ŒìŠ¤íŠ¸ì½”ë“œ
 	// 	if(GetAsyncKeyState(VK_SPACE))
 	// 	{
 	// 		int * parray = new int[10];
@@ -1063,11 +1063,11 @@ void MMatchServer::OnRun(void)
 	SetTickTime(timeGetTime());
 
 	MGetCheckLoopTimeInstance()->SetSchedulerTick();
-	// ½ºÄÉÁì·¯ ¸ñ·Ï ¾÷µ¥ÀÌÆ®.
+	// ìŠ¤ì¼€ì¥´ëŸ¬ ëª©ë¡ ì—…ë°ì´íŠ¸.
 	if (m_pScheduler)
 		m_pScheduler->Update();
 
-	// PC¹æ IPÄ³½¬ ¾÷µ¥ÀÌÆ®
+	// PCë°© IPìºì‰¬ ì—…ë°ì´íŠ¸
 	MGetCheckLoopTimeInstance()->SetPremiumIPCacheTick();
 	MPremiumIPCache()->Update();
 
@@ -1083,7 +1083,7 @@ void MMatchServer::OnRun(void)
 
 		if (pObj->GetCharInfo()) {
 			if (pObj->GetCharInfo()->GetDBCachingData()->IsRequestUpdate()) {
-				UpdateCharDBCachingData(pObj);		///< XP, BP, KillCount, DeathCount Ä³½³ ¾÷µ¥ÀÌÆ®
+				UpdateCharDBCachingData(pObj);		///< XP, BP, KillCount, DeathCount ìºìŠ ì—…ë°ì´íŠ¸
 			}
 		}
 
@@ -1104,26 +1104,26 @@ void MMatchServer::OnRun(void)
 		{
 			uidDisUser = pObj->GetUID();
 
-			// Notify Message ÇÊ¿ä -> »ç¿ëÀÚ Á¤¸® - ÇØ°á(ÀÌÂÊÀ¸·Î µé¾î¿ÀÁö ¾ÊÀ½)
+			// Notify Message í•„ìš” -> ì‚¬ìš©ì ì •ë¦¬ - í•´ê²°(ì´ìª½ìœ¼ë¡œ ë“¤ì–´ì˜¤ì§€ ì•ŠìŒ)
 			Disconnect(uidDisUser);
 		}
 		else if (pObj->GetDisconnStatusInfo().IsSendDisconnMsg())
 		{
-			// DissconnectWait·Î ¼³Á¤µÈ À¯Àú´Â ¿ì¼± Å¬¶óÀÌ¾ğÆ®·Î Á¢¼Ó Á¾·á¸¦ ¾Ë¸®°í 
-			// ´ÙÀ½ ·çÇÁ¿¡¼­ µğºñ¸¦ ¾÷µ¥ÀÌÆ®ÇÏ°í Á¢¼Ó Á¾·á¸¦ ÇÔ.
+			// DissconnectWaitë¡œ ì„¤ì •ëœ ìœ ì €ëŠ” ìš°ì„  í´ë¼ì´ì–¸íŠ¸ë¡œ ì ‘ì† ì¢…ë£Œë¥¼ ì•Œë¦¬ê³  
+			// ë‹¤ìŒ ë£¨í”„ì—ì„œ ë””ë¹„ë¥¼ ì—…ë°ì´íŠ¸í•˜ê³  ì ‘ì† ì¢…ë£Œë¥¼ í•¨.
 			MCommand* pCmd = CreateCommand(MC_MATCH_DISCONNMSG, pObj->GetUID());
 			pCmd->AddParameter(new MCmdParamUInt(pObj->GetDisconnStatusInfo().GetMsgID()));
 			Post(pCmd);
 
-			// Á¢¼Ó Á¾·á¸¦ Å¬¶óÀÌ¾ğÆ®¿¡ Åëº¸µÈ »óÅÂ·Î ¼³Á¤.
-			// ´ÙÀ½ ·çÇÁ¿¡¼­ ÀÌ °ªÀ» °Ë»çÇØ¼­ Á¾·á¸¦ ÇÒ°ÇÁö °áÁ¤ÇÔ.
+			// ì ‘ì† ì¢…ë£Œë¥¼ í´ë¼ì´ì–¸íŠ¸ì— í†µë³´ëœ ìƒíƒœë¡œ ì„¤ì •.
+			// ë‹¤ìŒ ë£¨í”„ì—ì„œ ì´ ê°’ì„ ê²€ì‚¬í•´ì„œ ì¢…ë£Œë¥¼ í• ê±´ì§€ ê²°ì •í•¨.
 			pObj->GetDisconnStatusInfo().SendCompleted();
 		}
 		else if (pObj->GetDisconnStatusInfo().IsDisconnectable(nGlobalClock))
 		{
 			uidDisUser = pObj->GetUID();
 
-			// Notify Message ÇÊ¿ä -> »ç¿ëÀÚ Á¤¸® - ÇØ°á(±× Àü¿¡ ¸ğµÎ Ã³¸®ÇÏ°í ²÷±â¸¸ÇÔ)
+			// Notify Message í•„ìš” -> ì‚¬ìš©ì ì •ë¦¬ - í•´ê²°(ê·¸ ì „ì— ëª¨ë‘ ì²˜ë¦¬í•˜ê³  ëŠê¸°ë§Œí•¨)
 			Disconnect(uidDisUser);
 		}
 		++i;
@@ -1173,7 +1173,7 @@ void MMatchServer::OnRun(void)
 	for (MMatchObjectList::iterator i = m_Objects.begin(); i != m_Objects.end(); i++)
 	{
 		MMatchObject* pObj = (MMatchObject*)((*i).second);
-		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUID·Î ClientÀÎÁö ÆÇº°ÇÒ¼ö ÀÖ´Â ÄÚµå ÇÊ¿äÇÔ
+		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUIDë¡œ Clientì¸ì§€ íŒë³„í• ìˆ˜ ìˆëŠ” ì½”ë“œ í•„ìš”í•¨
 		if (GetTickTime() - pObj->GetTickLastPacketRecved() >= MINTERVAL_GARBAGE_SESSION_CLEANING)
 		{
 			if (pObj->GetDisconnStatusInfo().GetStatus() == MMDS_CONNECTED)
@@ -1411,8 +1411,8 @@ void MMatchServer::OnRun(void)
 	if (GetDTMgr()->GetTimeStampChanged() && MGetServerConfig()->IsEnabledDuelTournament()) {
 		static DWORD dwLastRequestGetDTCharacterInfo = nGlobalClock;
 
-		// ¸ğµç ÄÉ¸¯ÅÍ Á¤º¸¸¦ ¿äÃ»ÇÏ´Ùº¸¸é ºÎÇÏ°¡ °É¸± ¼ö ÀÖÀ¸¹Ç·Î, 1.5ÃÊ´ç 50°³¾¿ ¿äÃ»!
-		// ¸ñÇ¥´Â 2ºĞ ¾È¿¡ ¸ğµÎ ½ÇÇà!
+		// ëª¨ë“  ì¼€ë¦­í„° ì •ë³´ë¥¼ ìš”ì²­í•˜ë‹¤ë³´ë©´ ë¶€í•˜ê°€ ê±¸ë¦´ ìˆ˜ ìˆìœ¼ë¯€ë¡œ, 1.5ì´ˆë‹¹ 50ê°œì”© ìš”ì²­!
+		// ëª©í‘œëŠ” 2ë¶„ ì•ˆì— ëª¨ë‘ ì‹¤í–‰!
 		if (nGlobalClock - dwLastRequestGetDTCharacterInfo > 1500) {
 			dwLastRequestGetDTCharacterInfo = nGlobalClock;
 
@@ -1426,11 +1426,11 @@ void MMatchServer::OnRun(void)
 				if (nCount == 50) break;
 				if (pInfo != NULL)
 				{
-					// Å¸ÀÓ ½ºÅÆÇÁ°¡ °°Àº ÄÉ¸¯ÅÍ°¡ ÀÖÀ» ¼öµµ ÀÖ´Ù. ´Ù¸¥ ÄÉ¸¯ÅÍ¸¸ ¿äÃ»!
+					// íƒ€ì„ ìŠ¤íƒ¬í”„ê°€ ê°™ì€ ì¼€ë¦­í„°ê°€ ìˆì„ ìˆ˜ë„ ìˆë‹¤. ë‹¤ë¥¸ ì¼€ë¦­í„°ë§Œ ìš”ì²­!
 					if (GetDTMgr()->IsSameTimeStamp(pInfo->GetTimeStamp()) == false) {
 						bAllSameTimeStamp = false;
 
-						// ÇöÀç °ÔÀÓ µà¾óÅä³Ê¸ÕÆ® °ÔÀÓ¿¡ Âü¿©ÇÏ°í ÀÖÁö ¾ÊÀº ÄÉ¸¯ÅÍ¸¸ Á¤º¸ ¿äÃ»!
+						// í˜„ì¬ ê²Œì„ ë“€ì–¼í† ë„ˆë¨¼íŠ¸ ê²Œì„ì— ì°¸ì—¬í•˜ê³  ìˆì§€ ì•Šì€ ì¼€ë¦­í„°ë§Œ ì •ë³´ ìš”ì²­!
 						if (pObj->GetDuelTournamentCharInfo()->IsJoinDuelTournament() == false) {
 							LOG(LOG_PROG, "Request Character Info, Character Previous Info(%d%d)", pObj->GetUID().High, pObj->GetUID().Low);
 
@@ -1487,7 +1487,7 @@ void MMatchServer::OnRun(void)
 
 	MGetServerStatusSingleton()->SetRunStatus(112);
 
-	// ÃÊ´ç 1¹ø Á¤µµ objectCommandHistory ¿Í connectionHistory ¾÷µ¥ÀÌÆ®
+	// ì´ˆë‹¹ 1ë²ˆ ì •ë„ objectCommandHistory ì™€ connectionHistory ì—…ë°ì´íŠ¸
 	static DWORD dwLastCommandHistoryUpdate = nGlobalClock;
 	int elapsed = nGlobalClock - dwLastCommandHistoryUpdate;
 	if (1000 < abs(elapsed))
@@ -1499,14 +1499,14 @@ void MMatchServer::OnRun(void)
 
 	//	CheckMemoryCorruption();
 
-	// TimeStamp°¡ ¹Ù²î¾úÀ» ¶§.. ¸ğµç ÄÉ¸¯ÅÍ Á¤º¸¸¦ RefreshÇÑ´Ù.
+	// TimeStampê°€ ë°”ë€Œì—ˆì„ ë•Œ.. ëª¨ë“  ì¼€ë¦­í„° ì •ë³´ë¥¼ Refreshí•œë‹¤.
 }
 
 void MMatchServer::UpdateServerLog()
 {
 	if (!IsCreated()) return;
 
-#define SERVER_LOG_TICK		(60000)	// 1ºĞ (1000 * 60)
+#define SERVER_LOG_TICK		(60000)	// 1ë¶„ (1000 * 60)
 
 	static unsigned long int st_nElapsedTime = 0;
 	static unsigned long int nLastTime = timeGetTime();
@@ -1518,7 +1518,7 @@ void MMatchServer::UpdateServerLog()
 	{
 		st_nElapsedTime = 0;
 
-		// ¿©±â¼­ µğºñ ¾÷µ¥ÀÌÆ®
+		// ì—¬ê¸°ì„œ ë””ë¹„ ì—…ë°ì´íŠ¸
 		m_MatchDBMgr.InsertServerLog(MGetServerConfig()->GetServerID(),
 			(int)m_Objects.size(), (int)m_StageMap.size(),
 			GetBlockCount(), GetNonBlockCount());
@@ -1533,7 +1533,7 @@ void MMatchServer::UpdateServerStatusDB()
 {
 	if (!IsCreated()) return;
 
-#define SERVER_STATUS_TICK		(30000)	// 30ÃÊ (1000 * 30)
+#define SERVER_STATUS_TICK		(30000)	// 30ì´ˆ (1000 * 30)
 
 	static unsigned long int st_nElapsedTime = 0;
 	static unsigned long int nLastTime = timeGetTime();
@@ -1643,7 +1643,7 @@ void MMatchServer::RouteToAllConnection(MCommand* pCommand)
 	LockCommList();
 	for (MUIDRefCache::iterator i = m_CommRefCache.begin(); i != m_CommRefCache.end(); i++){
 		MCommObject* pCommObj = (MCommObject*)((*i).second);
-		if (pCommObj->GetUID() < MUID(0, 3)) continue;	// MUID·Î ClientÀÎÁö ÆÇº°ÇÒ¼ö ÀÖ´Â ÄÚµå ÇÊ¿äÇÔ
+		if (pCommObj->GetUID() < MUID(0, 3)) continue;	// MUIDë¡œ Clientì¸ì§€ íŒë³„í• ìˆ˜ ìˆëŠ” ì½”ë“œ í•„ìš”í•¨
 
 		stRouteListenerNode* pNewNode = new stRouteListenerNode;
 		pNewNode->nUserContext = pCommObj->GetUserContext();
@@ -1704,7 +1704,7 @@ void MMatchServer::RouteToAllClient(MCommand* pCommand)
 {
 	for (MMatchObjectList::iterator i = m_Objects.begin(); i != m_Objects.end(); i++){
 		MMatchObject* pObj = (MMatchObject*)((*i).second);
-		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUID·Î ClientÀÎÁö ÆÇº°ÇÒ¼ö ÀÖ´Â ÄÚµå ÇÊ¿äÇÔ
+		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUIDë¡œ Clientì¸ì§€ íŒë³„í• ìˆ˜ ìˆëŠ” ì½”ë“œ í•„ìš”í•¨
 
 		MCommand* pSendCmd = pCommand->Clone();
 		pSendCmd->m_Receiver = pObj->GetUID();
@@ -1717,7 +1717,7 @@ void MMatchServer::RouteToStaff(MCommand* pCommand)
 	for (MMatchObjectList::iterator i = m_Objects.begin(); i != m_Objects.end(); i++){
 		MMatchObject* pObj = (MMatchObject*)((*i).second);
 		if (!IsAdminGrade(pObj)) continue;			// Steven: if not staff skip
-		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUID·Î ClientÀÎÁö ÆÇº°ÇÒ¼ö ÀÖ´Â ÄÚµå ÇÊ¿äÇÔ
+		if (pObj->GetUID() < MUID(0, 3)) continue;	// MUIDë¡œ Clientì¸ì§€ íŒë³„í• ìˆ˜ ìˆëŠ” ì½”ë“œ í•„ìš”í•¨
 		MCommand* pSendCmd = pCommand->Clone();
 		pSendCmd->m_Receiver = pObj->GetUID();
 		Post(pSendCmd);
@@ -1781,7 +1781,7 @@ void MMatchServer::RouteToStage(const MUID& uidStage, MCommand* pCommand)
 		}
 		else {
 			LOG(LOG_PROG, "WARNING(RouteToStage) : Not Existing Obj(%u:%u)\n", uidObj.High, uidObj.Low);
-			i = pStage->RemoveObject(uidObj);	// RAONHAJE : ¹æ¿¡ ¾²·¹±âUID ³²´Â°Í ¹ß°ß½Ã ·Î±×&Ã»¼Ò
+			i = pStage->RemoveObject(uidObj);	// RAONHAJE : ë°©ì— ì“°ë ˆê¸°UID ë‚¨ëŠ”ê²ƒ ë°œê²¬ì‹œ ë¡œê·¸&ì²­ì†Œ
 			LogObjectCommandHistory(uidObj);
 		}
 	}
@@ -1809,7 +1809,7 @@ void MMatchServer::RouteToObjInStage(const MUID& uidStage, const MUID& uidTarget
 			}
 			else {
 				LOG(LOG_PROG, "WARNING(RouteToStage) : Not Existing Obj(%u:%u)\n", uidObj.High, uidObj.Low);
-				i = pStage->RemoveObject(uidObj);	// RAONHAJE : ¹æ¿¡ ¾²·¹±âUID ³²´Â°Í ¹ß°ß½Ã ·Î±×&Ã»¼Ò
+				i = pStage->RemoveObject(uidObj);	// RAONHAJE : ë°©ì— ì“°ë ˆê¸°UID ë‚¨ëŠ”ê²ƒ ë°œê²¬ì‹œ ë¡œê·¸&ì²­ì†Œ
 				LogObjectCommandHistory(uidObj);
 			}
 		}
@@ -1864,7 +1864,7 @@ void MMatchServer::RouteToBattle(const MUID& uidStage, MCommand* pCommand)
 		}
 		else {
 			LOG(LOG_PROG, "WARNING(RouteToBattle) : Not Existing Obj(%u:%u)\n", uidObj.High, uidObj.Low);
-			i = pStage->RemoveObject(uidObj);	// RAONHAJE : ¹æ¿¡ ¾²·¹±âUID ³²´Â°Í ¹ß°ß½Ã ·Î±×&Ã»¼Ò
+			i = pStage->RemoveObject(uidObj);	// RAONHAJE : ë°©ì— ì“°ë ˆê¸°UID ë‚¨ëŠ”ê²ƒ ë°œê²¬ì‹œ ë¡œê·¸&ì²­ì†Œ
 			LogObjectCommandHistory(uidObj);
 		}
 	}
@@ -1902,7 +1902,7 @@ void MMatchServer::ResponseRoundState(const MUID& uidStage)
 	pCmd->AddParameter(new MCommandParameterInt(pRule->GetRoundState()));
 	pCmd->AddParameter(new MCommandParameterInt(pRule->GetRoundArg()));
 
-	// °ÔÀÓ ¾È¿¡ ÀÖ´Â ÇÃ·¹ÀÌ¾î¿¡°Ô¸¸ Àü¼Û
+	// ê²Œì„ ì•ˆì— ìˆëŠ” í”Œë ˆì´ì–´ì—ê²Œë§Œ ì „ì†¡
 	RouteToBattle(uidStage, pCmd);
 }
 
@@ -1954,7 +1954,7 @@ int MMatchServer::ObjectRemove(const MUID& uid, MMatchObjectList::iterator* pNex
 	MMatchObject* pObj = (*i).second;
 
 	// move. OnRun() -> ObjectRemove. - by SungE 2007-05-03
-	// ÀÌÀü¿¡ BlockTypeÀ» ¼³Á¤Çß´Ù¸é DB update flag°¡ ¼³Á¤µÈ´Ù.
+	// ì´ì „ì— BlockTypeì„ ì„¤ì •í–ˆë‹¤ë©´ DB update flagê°€ ì„¤ì •ëœë‹¤.
 	if (pObj->GetDisconnStatusInfo().IsUpdateDB())
 	{
 		DWORD	dwCID = 0;
@@ -1983,7 +1983,7 @@ int MMatchServer::ObjectRemove(const MUID& uid, MMatchObjectList::iterator* pNex
 
 		pObj->m_DBJobQ.DBJobQ.push_back(pJob);
 
-		// ¾÷µ¥ÀÌÆ®ÇÏ¸é ´Ù½Ã DB update flag¸¦ ¹«È¿È­ ÇÔ.
+		// ì—…ë°ì´íŠ¸í•˜ë©´ ë‹¤ì‹œ DB update flagë¥¼ ë¬´íš¨í™” í•¨.
 		pObj->GetDisconnStatusInfo().UpdateDataBaseCompleted();
 	}
 
@@ -1999,15 +1999,15 @@ int MMatchServer::ObjectRemove(const MUID& uid, MMatchObjectList::iterator* pNex
 	if (pObj->GetStageUID() != MUID(0, 0)){ StageLeave(pObj->GetUID()); }
 	if (pObj->GetChannelUID() != MUID(0, 0)){ ChannelLeave(pObj->GetUID(), pObj->GetChannelUID()); }
 
-	// m_ClanMap¿¡¼­µµ »èÁ¦
+	// m_ClanMapì—ì„œë„ ì‚­ì œ
 	m_ClanMap.RemoveObject(pObj->GetUID(), pObj);
 
 	CharFinalize(pObj->GetUID());
 
-	/* ºñÁ¤»óÀûÀ¸·Î Á×´Â ºÎºĞÀÌ¶ó µğ¹ö±ëÀ» À§ÇØ¼­ ³ª´²³ùÀ½.
-	CharInfo°¡ »ı¼ºµÇ±â Àü¿¡ Á×´Â °ÍÀÎÁö È®ÀÎÇÏ´Â°Ô ¸ñÀû.
+	/* ë¹„ì •ìƒì ìœ¼ë¡œ ì£½ëŠ” ë¶€ë¶„ì´ë¼ ë””ë²„ê¹…ì„ ìœ„í•´ì„œ ë‚˜ëˆ ë†¨ìŒ.
+	CharInfoê°€ ìƒì„±ë˜ê¸° ì „ì— ì£½ëŠ” ê²ƒì¸ì§€ í™•ì¸í•˜ëŠ”ê²Œ ëª©ì .
 	*/
-	// ¼Ò¸êÀÚ¿¡¼­ È£ÃâÀº ÇÏÁö¸¸ ¸ÕÀú ¸í½ÃÀûÀ¸·Î ÇØÁÖÀÚ.
+	// ì†Œë©¸ìì—ì„œ í˜¸ì¶œì€ í•˜ì§€ë§Œ ë¨¼ì € ëª…ì‹œì ìœ¼ë¡œ í•´ì£¼ì.
 	if (NULL != pObj->GetCharInfo())
 	{
 		pObj->FreeCharInfo();
@@ -2122,7 +2122,7 @@ void MMatchServer::Announce(MObject* pObj, char* pszMsg)
 
 void MMatchServer::AnnounceErrorMsg(const MUID& CommUID, const int nErrorCode)
 {
-	// ´ÙÀ½ ¼­¹ö ÆĞÄ¡¶§ Announce´ë½Å ErrorCode·Î Å¬¶óÀÌ¾ğÆ®¿¡ ¸Ş¼¼Áö¸¦ Àü¼ÛÇÒ ¼ö ÀÖµµ·Ï ¸¸µé ¿¹Á¤
+	// ë‹¤ìŒ ì„œë²„ íŒ¨ì¹˜ë•Œ AnnounceëŒ€ì‹  ErrorCodeë¡œ í´ë¼ì´ì–¸íŠ¸ì— ë©”ì„¸ì§€ë¥¼ ì „ì†¡í•  ìˆ˜ ìˆë„ë¡ ë§Œë“¤ ì˜ˆì •
 }
 
 void MMatchServer::AnnounceErrorMsg(MObject* pObj, const int nErrorCode)
@@ -2137,11 +2137,11 @@ void MMatchServer::OnBridgePeer(const MUID& uidChar, DWORD dwIP, DWORD nPort)
 {
 	MMatchObject* pObj = GetObject(uidChar);
 	if (pObj == NULL) return;
-	// ÀÓ½Ã DebugÄÚµå ///////
+	// ì„ì‹œ Debugì½”ë“œ ///////
 	// #ifdef _DEBUG
-	// if (strcmp(pObj->GetAccountName(), "¶ó¿ÂÇÏÁ¦4")==0)
+	// if (strcmp(pObj->GetAccountName(), "ë¼ì˜¨í•˜ì œ4")==0)
 	// return;
-	// if (strcmp(pObj->GetAccountName(), "¶ó¿ÂÇÏÁ¦3")==0)
+	// if (strcmp(pObj->GetAccountName(), "ë¼ì˜¨í•˜ì œ3")==0)
 	// return;
 	// #endif
 	/////////////////////////
@@ -2202,8 +2202,8 @@ void MMatchServer::DebugTest()
 
 void MMatchServer::SendCommandByUDP(MCommand* pCommand, char* szIP, int nPort)
 {
-	//_ASSERT(0);	// »ç¿ëÇÏÁö ¾ÊÀ½
-	// ÇöÀç´Â 1024 sizeÀÌ»ó º¸³¾ ¼ö ¾ø´Ù.
+	//_ASSERT(0);	// ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
+	// í˜„ì¬ëŠ” 1024 sizeì´ìƒ ë³´ë‚¼ ìˆ˜ ì—†ë‹¤.
 	const int BUF_SIZE = 1024;
 
 	char* szBuf = new char[BUF_SIZE];
@@ -2253,7 +2253,7 @@ void MMatchServer::ParseUDPPacket(char* pData, MPacketHeader* pPacketHeader, DWO
 		unsigned short nCheckSum = MBuildCheckSum(pPacketHeader, pPacketHeader->nSize);
 		if (pPacketHeader->nCheckSum != nCheckSum) {
 			static int nLogCount = 0;
-			if (nLogCount++ < 100) {	// Log Flooding ¹æÁö
+			if (nLogCount++ < 100) {	// Log Flooding ë°©ì§€
 				mlog("MMatchServer::ParseUDPPacket() -> CHECKSUM ERROR(R=%u/C=%u)\n",
 					pPacketHeader->nCheckSum, nCheckSum);
 			}
@@ -2307,7 +2307,7 @@ void MMatchServer::ParseUDPPacket(char* pData, MPacketHeader* pPacketHeader, DWO
 	case MSGID_COMMAND:
 	{
 		// 			//_ASSERT(0);
-		// ¼­¹ö»ó¿¡ ¾ÏÈ£È­µÈ UDP´Â »ç¿ëÇÏÁö ¾ÊÀ½
+		// ì„œë²„ìƒì— ì•”í˜¸í™”ëœ UDPëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠìŒ
 		Log(LOG_FILE, "MMatchServer::ParseUDPPacket: Parse Packet Error");
 	}
 	break;
@@ -2332,7 +2332,7 @@ void MMatchServer::ResponseBridgePeer(const MUID& uidChar, int nCode)
 	RouteToListener(pObj, pNew);
 }
 
-// ³­ÀÔÇÑ À¯Àú°¡ ¹æ¾È¿¡ ÀÖ´Â ´Ù¸¥ »ç¶÷µé Á¤º¸ ´Ş¶ó°í ¿äÃ»ÇßÀ»¶§ ¹æ¾ÈÀÇ À¯ÀúÁ¤º¸¸¦ ¾Ë·ÁÁØ´Ù
+// ë‚œì…í•œ ìœ ì €ê°€ ë°©ì•ˆì— ìˆëŠ” ë‹¤ë¥¸ ì‚¬ëŒë“¤ ì •ë³´ ë‹¬ë¼ê³  ìš”ì²­í–ˆì„ë•Œ ë°©ì•ˆì˜ ìœ ì €ì •ë³´ë¥¼ ì•Œë ¤ì¤€ë‹¤
 void MMatchServer::ResponsePeerList(const MUID& uidChar, const MUID& uidStage)
 {
 	MMatchStage* pStage = FindStage(uidStage);
@@ -2343,7 +2343,7 @@ void MMatchServer::ResponsePeerList(const MUID& uidChar, const MUID& uidStage)
 	MCommand* pNew = CreateCommand(MC_MATCH_RESPONSE_PEERLIST, MUID(0, 0));
 	pNew->AddParameter(new MCommandParameterUID(pStage->GetUID()));
 
-	// Battle¿¡ µé¾î°£ »ç¶÷¸¸ List¸¦ ¸¸µç´Ù.
+	// Battleì— ë“¤ì–´ê°„ ì‚¬ëŒë§Œ Listë¥¼ ë§Œë“ ë‹¤.
 	int nPeerCount = pStage->GetObjInBattleCount();
 
 	void* pPeerArray = MMakeBlobArray(sizeof(MTD_PeerListNode), nPeerCount);
@@ -2360,7 +2360,7 @@ void MMatchServer::ResponsePeerList(const MUID& uidChar, const MUID& uidStage)
 		pNode->nPort = pObj->GetPort();
 
 		CopyCharInfoForTrans(&pNode->CharInfo, pObj->GetCharInfo(), pObj);
-		//¹öÇÁÁ¤º¸ÀÓ½ÃÁÖ¼® CopyCharBuffInfoForTrans(&pNode->CharBuffInfo, pObj->GetCharInfo(), pObj);
+		//ë²„í”„ì •ë³´ì„ì‹œì£¼ì„ CopyCharBuffInfoForTrans(&pNode->CharBuffInfo, pObj->GetCharInfo(), pObj);
 
 		pNode->ExtendInfo.nPlayerFlags = pObj->GetPlayerFlags();
 		if (pStage->GetStageSetting()->IsTeamPlay())	pNode->ExtendInfo.nTeam = (char)pObj->GetTeam();
@@ -2557,8 +2557,8 @@ void MMatchServer::OnChatRoomJoin(const MUID& uidComm, char* pszPlayerName, char
 	MMatchChatRoomMgr* pChatRoomMgr = GetChatRoomMgr();
 	MMatchChatRoom* pRoom = pChatRoomMgr->FindChatRoomByName(pszChatRoomName);
 
-	// 2008.08.28 Ã¤ÆÃ·ë ºÎ¼öÀû ¹®Á¦ ÇØ°á http://dev:8181/projects/gunz/ticket/158
-	// »ı¼ºµÇÁö ¾ÊÀº Ã¤ÆÃ¹æ¿¡ Âü°¡½Ãµµ½Ã ¡°Á¸ÀçÇÏÁö ¾Ê´Â Ã¤ÆÃ¹æÀÔ´Ï´Ù¡±¶ó´Â ½Ã½ºÅÛ¸Ş¼¼Áö Ãâ·Â
+	// 2008.08.28 ì±„íŒ…ë£¸ ë¶€ìˆ˜ì  ë¬¸ì œ í•´ê²° http://dev:8181/projects/gunz/ticket/158
+	// ìƒì„±ë˜ì§€ ì•Šì€ ì±„íŒ…ë°©ì— ì°¸ê°€ì‹œë„ì‹œ â€œì¡´ì¬í•˜ì§€ ì•ŠëŠ” ì±„íŒ…ë°©ì…ë‹ˆë‹¤â€ë¼ëŠ” ì‹œìŠ¤í…œë©”ì„¸ì§€ ì¶œë ¥
 	if (pRoom == NULL) {
 		NotifyMessage(uidComm, MATCHNOTIFY_CHATROOM_NOT_EXIST);			// Notify Does not Exist
 		return;
@@ -2596,9 +2596,9 @@ void MMatchServer::OnChatRoomLeave(const MUID& uidComm, char* pszPlayerName, cha
 
 	pRoom->RemovePlayer(uidComm);
 
-	// 2008.08.28 Ã¤ÆÃ·ë °³¼³ÈÄ ÆÄ±«°¡ ¾ÈµÅ »ı±â´Â ¹®Á¦ http://dev:8181/projects/gunz/ticket/158
-	// ÇØ°á¹æ¾È Ã¤ÆÃ·ë °³¼³½Ã °³¼³ÀÚ°¡ ²ÀÂü¿© µÇµµ·Ï ·ÎÁ÷ÀÌ µÇ¾îÀÖ±â ¶§¹®¿¡ 
-	// ±× Ã¤ÆÃ·ë¿¡¼­ À¯Àú°¡ Å»Åğ½Ã À¯ÀúCount¸¦ È®ÀÎÈÄ Ã¤ÆÃ·ë¿¡ À¯Àú°¡ ÇÑ¸íµµ¾øÀ¸¸é Ã¤ÆÃ·ë ÆÄ±«ÇØÁØ´Ù.
+	// 2008.08.28 ì±„íŒ…ë£¸ ê°œì„¤í›„ íŒŒê´´ê°€ ì•ˆë¼ ìƒê¸°ëŠ” ë¬¸ì œ http://dev:8181/projects/gunz/ticket/158
+	// í•´ê²°ë°©ì•ˆ ì±„íŒ…ë£¸ ê°œì„¤ì‹œ ê°œì„¤ìê°€ ê¼­ì°¸ì—¬ ë˜ë„ë¡ ë¡œì§ì´ ë˜ì–´ìˆê¸° ë•Œë¬¸ì— 
+	// ê·¸ ì±„íŒ…ë£¸ì—ì„œ ìœ ì €ê°€ íƒˆí‡´ì‹œ ìœ ì €Countë¥¼ í™•ì¸í›„ ì±„íŒ…ë£¸ì— ìœ ì €ê°€ í•œëª…ë„ì—†ìœ¼ë©´ ì±„íŒ…ë£¸ íŒŒê´´í•´ì¤€ë‹¤.
 	if (!pRoom->GetUserCount())
 		pChatRoomMgr->RemoveChatRoom(pRoom->GetUID());
 
@@ -2621,9 +2621,9 @@ void MMatchServer::OnChatRoomSelectWrite(const MUID& uidComm, const char* pszCha
 		return;
 	}
 
-	// 2008.08.28 Ã¤ÆÃ·ë ºÎ¼öÀû ¹®Á¦ ÇØ°á http://dev:8181/projects/gunz/ticket/158
-	// Ã¤ÆÃ·ëÀÌ Á¸ÀçÇÏÁö¸¸ Âü°¡ÇÏÁö ¾ÊÀº Ã¤ÆÃ·ëÀ» ¼±ÅÃÇÏ¸é 1)¼±ÅÃÇÑ Ã¤ÆÃ·ë¿¡ µé¾î°¡Áö¸øÇÑ´Ù. 2)¡°Ã¤ÆÃ¹æ¿¡ Âü°¡µÇ¾î ÀÖÁö ¾Ê½À´Ï´Ù¡±¶ó´Â ½Ã½ºÅÛ ¸Ş¼¼Áö¸¦ Ãâ·Â
-	if (!pRoom->IsFindPlayer(uidComm)){ // ÇØ´çÇÃ·¹ÀÌ¾î°¡ ¾øÀ¸¸é
+	// 2008.08.28 ì±„íŒ…ë£¸ ë¶€ìˆ˜ì  ë¬¸ì œ í•´ê²° http://dev:8181/projects/gunz/ticket/158
+	// ì±„íŒ…ë£¸ì´ ì¡´ì¬í•˜ì§€ë§Œ ì°¸ê°€í•˜ì§€ ì•Šì€ ì±„íŒ…ë£¸ì„ ì„ íƒí•˜ë©´ 1)ì„ íƒí•œ ì±„íŒ…ë£¸ì— ë“¤ì–´ê°€ì§€ëª»í•œë‹¤. 2)â€œì±„íŒ…ë°©ì— ì°¸ê°€ë˜ì–´ ìˆì§€ ì•ŠìŠµë‹ˆë‹¤â€ë¼ëŠ” ì‹œìŠ¤í…œ ë©”ì„¸ì§€ë¥¼ ì¶œë ¥
+	if (!pRoom->IsFindPlayer(uidComm)){ // í•´ë‹¹í”Œë ˆì´ì–´ê°€ ì—†ìœ¼ë©´
 		NotifyMessage(uidComm, MATCHNOTIFY_CHATROOM_NOT_JOIN);
 		return;
 	}
@@ -2652,7 +2652,7 @@ void MMatchServer::OnChatRoomInvite(const MUID& uidComm, const char* pszTargetNa
 		return;
 	}
 
-	if (pTargetObj->GetEnterBattle())  // °ÔÀÓµµÁß ÃÊ´ë±İÁö
+	if (pTargetObj->GetEnterBattle())  // ê²Œì„ë„ì¤‘ ì´ˆëŒ€ê¸ˆì§€
 	{
 		NotifyMessage(pPlayer->GetUID(), MATCHNOTIFY_USER_INVITE_REJECTED);
 		return;
@@ -2672,7 +2672,7 @@ void MMatchServer::OnChatRoomInvite(const MUID& uidComm, const char* pszTargetNa
 
 }
 
-// RAONHAJE ÀÓ½ÃÄÚµå
+// RAONHAJE ì„ì‹œì½”ë“œ
 #ifdef _DEBUG
 #include "CMLexicalAnalyzer.h"
 bool StageFinish(MMatchServer* pServer, const MUID& uidPlayer, char* pszChat)
@@ -2758,7 +2758,7 @@ void MMatchServer::DisconnectObject(const MUID& uidObject)
 //	stChatLog[stnLogTop].nTime = timeGetTime();
 //	stnLogTop++;
 //
-//	// ÀÏÁ¤ °³¼ö°¡ µÉ¶§¸¸ DB¿¡ ³Ö´Â´Ù.
+//	// ì¼ì • ê°œìˆ˜ê°€ ë ë•Œë§Œ DBì— ë„£ëŠ”ë‹¤.
 //	if (stnLogTop >= MAX_CHAT_LOG)
 //	{
 //		for (int i = 0; i < stnLogTop; i++)
@@ -2777,20 +2777,20 @@ void MMatchServer::DisconnectObject(const MUID& uidObject)
 
 int MMatchServer::ValidateMakingName(const char* szCharName, int nMinLength, int nMaxLength)
 {
-	// Ä³¸¯ÅÍ ÀÌ¸§ÀÇ ÃÖ¼Ò-ÃÖ´ë ±æÀÌ¸¦ °Ë»çÇÑ´Ù.
+	// ìºë¦­í„° ì´ë¦„ì˜ ìµœì†Œ-ìµœëŒ€ ê¸¸ì´ë¥¼ ê²€ì‚¬í•œë‹¤.
 	int nNameLen = (int)strlen(szCharName);
 	if (nNameLen < nMinLength)
-		return MERR_TOO_SHORT_NAME;				// Ä³¸¯ÅÍ ÀÌ¸§ÀÌ ³Ñ Âª´Ù
+		return MERR_TOO_SHORT_NAME;				// ìºë¦­í„° ì´ë¦„ì´ ë„˜ ì§§ë‹¤
 
 	if (nNameLen > nMaxLength)
-		return MERR_TOO_LONG_NAME;				// Ä³¸¯ÅÍ ÀÌ¸§ÀÌ ³Ñ ±æ´Ù
+		return MERR_TOO_LONG_NAME;				// ìºë¦­í„° ì´ë¦„ì´ ë„˜ ê¸¸ë‹¤
 
 
 
-	// Æ¯Á¤ ±¹°¡¿¡¼­ »ç¿ëÇÏ´Â Æ¯¼ö ±âÈ£ Áß¿¡ °ø¹éÀ¸·Î Ç¥½ÃµÉ ¸¸ÇÑ ¹®ÀÚ¸¦ ÇÊÅÍ¸µÇÑ´Ù.
+	// íŠ¹ì • êµ­ê°€ì—ì„œ ì‚¬ìš©í•˜ëŠ” íŠ¹ìˆ˜ ê¸°í˜¸ ì¤‘ì— ê³µë°±ìœ¼ë¡œ í‘œì‹œë  ë§Œí•œ ë¬¸ìë¥¼ í•„í„°ë§í•œë‹¤.
 
 #ifdef LOCALE_KOREA
-	// ÇÑ±¹¾î¿¡¼­´Â 2¹ÙÀÌÆ® ¹®ÀÚÁß¿¡ 0xC9xx ¶Ç´Â 0xFExx , 0xA1A1, 0xA4D4ÀÎ ±ÛÀÚ´Â ÀÌ¸§¿¡ ³ÖÀ» ¼ö ¾ø´Ù
+	// í•œêµ­ì–´ì—ì„œëŠ” 2ë°”ì´íŠ¸ ë¬¸ìì¤‘ì— 0xC9xx ë˜ëŠ” 0xFExx , 0xA1A1, 0xA4D4ì¸ ê¸€ìëŠ” ì´ë¦„ì— ë„£ì„ ìˆ˜ ì—†ë‹¤
 	int nCur = 0;
 	while (nCur < (nNameLen - 1))
 	{
@@ -2837,37 +2837,37 @@ int MMatchServer::ValidateChannelJoin(const MUID& uidPlayer, const MUID& uidChan
 	MMatchChannel* pChannel = FindChannel(uidChannel);
 	if (pChannel == NULL) return MERR_CANNOT_JOIN_CHANNEL;
 
-	// °³¹ßÀÚ³ª ¿µÀÚ´Â ·¹º§¿¡ Á¦ÇÑ¾øÀ½..
+	// ê°œë°œìë‚˜ ì˜ìëŠ” ë ˆë²¨ì— ì œí•œì—†ìŒ..
 	if (!IsAdminGrade(pObj))
 	{
 		const DWORD dwTicketItemID = pChannel->GetTicketItemID();
 
-		// ÀÔÀå±ÇÀ» »ç¿ëÇÏ´Â Ã¤³ÎÀÌ¸é ÀÔÀå±Ç¼ÒÀ¯¸¦ °Ë»çÇØ Áà¾ß ÇÑ´Ù.
+		// ì…ì¥ê¶Œì„ ì‚¬ìš©í•˜ëŠ” ì±„ë„ì´ë©´ ì…ì¥ê¶Œì†Œìœ ë¥¼ ê²€ì‚¬í•´ ì¤˜ì•¼ í•œë‹¤.
 		if (MGetServerConfig()->IsUseTicket() && pChannel->IsUseTicket() && pChannel->IsTicketChannel())
 		{
-			// ÀÔÀå±Ç ¼ÒÀ¯ °Ë»ç¸¸ ÇÔ. ±â°£Àº °ÔÀÓ ·Î±ä½Ã ÇÑ¹øÀ¸·Î Á¤ÇÔ.
+			// ì…ì¥ê¶Œ ì†Œìœ  ê²€ì‚¬ë§Œ í•¨. ê¸°ê°„ì€ ê²Œì„ ë¡œê¸´ì‹œ í•œë²ˆìœ¼ë¡œ ì •í•¨.
 			if (!pObj->GetCharInfo()->m_ItemList.IsHave(dwTicketItemID))
 				return MERR_CANNOT_JOIN_NEED_TICKET;
 		}
 
-		// ÀÎ¿øÃ¼Å©
+		// ì¸ì›ì²´í¬
 		if ((int)pChannel->GetObjCount() >= pChannel->GetMaxPlayers())
 		{
 			return MERR_CANNOT_JOIN_CHANNEL_BY_MAXPLAYERS;
 		}
 
-		// ·¹º§ ÇÏÇÑÃ¼Å©
+		// ë ˆë²¨ í•˜í•œì²´í¬
 		if ((pChannel->GetLevelMin() > 0) && (pChannel->GetLevelMin() > pObj->GetCharInfo()->m_nLevel))
 		{
 			return MERR_CANNOT_JOIN_CHANNEL_BY_LEVEL;
 		}
-		// ·¹º§ »óÇÑÃ¼Å©
+		// ë ˆë²¨ ìƒí•œì²´í¬
 		if ((pChannel->GetLevelMax() > 0) && (pChannel->GetLevelMax() < pObj->GetCharInfo()->m_nLevel))
 		{
 			return MERR_CANNOT_JOIN_CHANNEL_BY_LEVEL;
 		}
 
-		// ´ººñÃ¤³Î Ã¼Å©
+		// ë‰´ë¹„ì±„ë„ ì²´í¬
 		if ((pChannel->GetRuleType() == MCHANNEL_RULE_NEWBIE) && (pObj->IsNewbie() == false))
 		{
 			return MERR_CANNOT_JOIN_CHANNEL_BY_NEWBIE;
@@ -2931,14 +2931,14 @@ int MMatchServer::ValidateEquipItem(MMatchObject* pObj, MMatchItem* pItem, const
 		return MERR_LOW_LEVEL;
 	}
 
-	// ¹«°Ô Ã¼Å©
+	// ë¬´ê²Œ ì²´í¬
 	int nWeight = 0;
 	int nMaxWeight = 0;
 
 	MMatchEquipedItem* pEquipedItem = &pObj->GetCharInfo()->m_EquipedItem;
 	GetCharEquipItemTotalWeight(pObj->GetCharInfo(), parts, pItem, nWeight, nMaxWeight);
 
-	// ±³Ã¼ÇÒ ¾ÆÀÌÅÛÀÇ ¹«°Ô¸¦ »«´Ù.
+	// êµì²´í•  ì•„ì´í…œì˜ ë¬´ê²Œë¥¼ ëº€ë‹¤.
 	if (!pEquipedItem->IsEmpty(parts))
 	{
 		if (pEquipedItem->GetItem(parts)->GetDesc() != NULL)
@@ -2948,7 +2948,7 @@ int MMatchServer::ValidateEquipItem(MMatchObject* pObj, MMatchItem* pItem, const
 		}
 	}
 
-	// ÀåÂøÇÒ ¾ÆÀÌÅÛÀÇ ¹«°Ô¸¦ ´õÇÑ´Ù.
+	// ì¥ì°©í•  ì•„ì´í…œì˜ ë¬´ê²Œë¥¼ ë”í•œë‹¤.
 	if (pItem->GetDesc() != NULL)
 	{
 		nWeight += pItem->GetDesc()->m_nWeight.Ref();
@@ -2960,7 +2960,7 @@ int MMatchServer::ValidateEquipItem(MMatchObject* pObj, MMatchItem* pItem, const
 	}
 
 
-	// ¾ç½½·Ô¿¡ °°Àº ¹«±â¸¦ ÀåºñÇÏ·Á´ÂÁö Ã¼Å©
+	// ì–‘ìŠ¬ë¡¯ì— ê°™ì€ ë¬´ê¸°ë¥¼ ì¥ë¹„í•˜ë ¤ëŠ”ì§€ ì²´í¬
 	if ((parts == MMCIP_PRIMARY) || (parts == MMCIP_SECONDARY))
 	{
 		MMatchCharItemParts tarparts = MMCIP_PRIMARY;
@@ -3014,7 +3014,7 @@ void MMatchServer::UpdateCharDBCachingData(MMatchObject* pObject)
 		MAsyncDBJob_UpdateCharInfoData* pJob = new MAsyncDBJob_UpdateCharInfoData(pObject->GetUID());
 		pJob->Input(pObject->GetCharInfo()->m_nCID, nAddedXP, nAddedBP, nAddedKillCount, nAddedDeathCount, nAddedPlayTime);
 		pObject->m_DBJobQ.DBJobQ.push_back(pJob);
-		pObject->GetCharInfo()->GetDBCachingData()->Reset();	///< ½ÇÆĞÇß´ÂÁö´Â ¾Ë ¼ö ¾øÁö¸¸, ¾Ç¿ëÀ» À§ÇØ ResetÇÑ´Ù.
+		pObject->GetCharInfo()->GetDBCachingData()->Reset();	///< ì‹¤íŒ¨í–ˆëŠ”ì§€ëŠ” ì•Œ ìˆ˜ ì—†ì§€ë§Œ, ì•…ìš©ì„ ìœ„í•´ Resetí•œë‹¤.
 	}
 }
 
@@ -3038,13 +3038,13 @@ void MMatchServer::UpdateCharItemDBCachingData(MMatchObject* pObject)
 		if (pItem->IsNeedDBUpdate())
 		{
 #ifdef _DEBUG
-			mlog("ÇØ´ç ¾ÆÀÌÅÛ(CIID:%d, Cnt:%d)Àº ¾÷µ¥ÀÌÆ®°¡ ÇÊ¿äÇÕ´Ï´Ù.\n", pItem->GetCIID(), pItem->GetItemCachingData()->nAddedItemCount);
+			mlog("í•´ë‹¹ ì•„ì´í…œ(CIID:%d, Cnt:%d)ì€ ì—…ë°ì´íŠ¸ê°€ í•„ìš”í•©ë‹ˆë‹¤.\n", pItem->GetCIID(), pItem->GetItemCachingData()->nAddedItemCount);
 #endif
 			pJob->Input(pItem->GetCIID(), pItem->GetItemCachingData()->nAddedItemCount);
 			pItem->DBUpdateDone();
 		}
 
-		/// ±ä±Ş ÄÚµå - µğºñ¿¡¼­ »èÁ¦µÉ ¼Ò¸ğ¼º ¾ÆÀÌÅÛÀ» ÀúÀåÇÑ´Ù.
+		/// ê¸´ê¸‰ ì½”ë“œ - ë””ë¹„ì—ì„œ ì‚­ì œë  ì†Œëª¨ì„± ì•„ì´í…œì„ ì €ì¥í•œë‹¤.
 		if (pItem->GetDesc() &&
 			pItem->GetDesc()->IsSpendableItem() &&
 			pItem->GetItemCount() <= 0) {
@@ -3067,7 +3067,7 @@ void MMatchServer::UpdateCharItemDBCachingData(MMatchObject* pObject)
 			if (pObject->GetCharInfo()->m_EquipedItem.IsEquipedItem(uidItem, nCheckParts)) {
 				pObject->GetCharInfo()->m_EquipedItem.Remove(nCheckParts);
 
-				// ¸¸¾à ½ºÅ×ÀÌÁö ¾ÈÀÌ¸é ½ºÅ×ÀÌÁö¿¡ ¾Ë·Á¼­ À¯ÀúÀÇ LookÀ» ¾÷µ¥ÀÌÆ® ÇØÁà¾ß ÇÑ´Ù.
+				// ë§Œì•½ ìŠ¤í…Œì´ì§€ ì•ˆì´ë©´ ìŠ¤í…Œì´ì§€ì— ì•Œë ¤ì„œ ìœ ì €ì˜ Lookì„ ì—…ë°ì´íŠ¸ í•´ì¤˜ì•¼ í•œë‹¤.
 				if (FindStage(pObject->GetStageUID()))
 				{
 					MCommand* pCmd = CreateCommand(MC_MATCH_ROUTE_UPDATE_STAGE_EQUIP_LOOK, MUID(0, 0));
@@ -3116,7 +3116,7 @@ bool MMatchServer::CheckItemXMLFromDatabase()
 
 	// ------------------------------------------------------------------------------------------
 
-	// µğºñ¿¡¸¸ ÀÖ´Â ¾ÆÀÌÅÛÀÌ Á¸ÀçÇÒ ¼öµµ ÀÖ½À´Ï´Ù. ¿¹ºñ¿ëÀ¸·Î ¸¸µé¾îµĞ°ÅÀÓ..
+	// ë””ë¹„ì—ë§Œ ìˆëŠ” ì•„ì´í…œì´ ì¡´ì¬í•  ìˆ˜ë„ ìˆìŠµë‹ˆë‹¤. ì˜ˆë¹„ìš©ìœ¼ë¡œ ë§Œë“¤ì–´ë‘”ê±°ì„..
 	mlog("== 2. Check Difference List From DB To XML\n");
 
 	for (map<int, MMatchItemDescForDatabase*>::iterator itBegin = ItemMapFromDatabase.begin();
@@ -3127,7 +3127,7 @@ bool MMatchServer::CheckItemXMLFromDatabase()
 		{
 			mlog("     ItemID(%d) does not exist in XML\n", pItem->m_nID);
 
-			// Áö¿ï ¶« Á¶½ÉÇÏ¼¼¿ä~
+			// ì§€ìš¸ ë•œ ì¡°ì‹¬í•˜ì„¸ìš”~
 			//FILE* fp = fopen("checkitem.sql", "wt");			
 			//fprintf(fp, "DELETE Item WHERE ItemID=%d\n", pItem->m_nID);
 		}
@@ -3182,8 +3182,8 @@ bool MMatchServer::CompareMatchItem(MMatchItemDescForDatabase *pItem1, MMatchIte
 	bool bResult = true;
 	char *szMsg[256] = { 0, };
 
-	// ResSexÀÇ °æ¿ì, DB¿¡´Â    3(All), 1(Male), 2(Female)ÀÌ µé¾î°¡°í, 
-	//				  ÄÚµå¿¡´Â -1(All), 0(Male), 1(Female)ÀÌ µé¾î°£´Ù.
+	// ResSexì˜ ê²½ìš°, DBì—ëŠ”    3(All), 1(Male), 2(Female)ì´ ë“¤ì–´ê°€ê³ , 
+	//				  ì½”ë“œì—ëŠ” -1(All), 0(Male), 1(Female)ì´ ë“¤ì–´ê°„ë‹¤.
 	if (((pItem1->m_nResSex == 3 && pItem2->m_nResSex.Ref() == -1)
 		|| (pItem1->m_nResSex == 1 && pItem2->m_nResSex.Ref() == 0)
 		|| (pItem1->m_nResSex == 2 && pItem2->m_nResSex.Ref() == 1)) == false)
@@ -3268,7 +3268,7 @@ bool MMatchServer::CompareMatchItem(MMatchItemDescForDatabase *pItem1, MMatchIte
 	return bResult;
 }
 
-// item xml Ã¼Å©¿ë - Å×½ºÆ®
+// item xml ì²´í¬ìš© - í…ŒìŠ¤íŠ¸
 static bool CheckItemXML_ReadXML(map<unsigned long int, string>& ItemXmlMap, const char* szXmlFile)
 {
 	MXmlDocument	xmlIniData;
@@ -3304,9 +3304,9 @@ static bool CheckItemXML_ReadXML(map<unsigned long int, string>& ItemXmlMap, con
 
 			if (ItemXmlMap.find(id) != ItemXmlMap.end())
 			{
-				//_ASSERT(0);	// ¾ÆÀÌÅÛ ID Áßº¹
+				//_ASSERT(0);	// ì•„ì´í…œ ID ì¤‘ë³µ
 				char szTemp[256];
-				sprintf(szTemp, "item xml ¾ÆÀÌµğ Áßº¹: %u\n", id);
+				sprintf(szTemp, "item xml ì•„ì´ë”” ì¤‘ë³µ: %u\n", id);
 				mlog(szTemp);
 				return false;
 			}
@@ -3337,7 +3337,7 @@ bool MMatchServer::CheckItemXML()
 		size_t pos = (*itor).second.find(":");
 		if (string::npos == pos)
 		{
-			ASSERT(0 && "±¸ºĞÀÚ¸¦ Ã£Áö ¸øÇÔ. ¹®¹ı¿À·ù.");
+			ASSERT(0 && "êµ¬ë¶„ìë¥¼ ì°¾ì§€ ëª»í•¨. ë¬¸ë²•ì˜¤ë¥˜.");
 			continue;
 		}
 
@@ -3432,7 +3432,7 @@ bool MMatchServer::CheckItemXML()
 		fprintf(fp, "Description='%s', \n", pItemDesc->m_szDesc);
 		fprintf(fp, "Name='%s' \n", pItemDesc->m_pMItemName->Ref().m_szItemName);
 
-		// ÀÌ°Å Àı´ë·Î Áö¿ìÁö ¸¶¼¼¿ä. DBÀÛ¾÷ÇÒ¶§ ´ëÇü »ç°í ³¯¼ö ÀÖ½À´Ï´Ù. - by SungE.
+		// ì´ê±° ì ˆëŒ€ë¡œ ì§€ìš°ì§€ ë§ˆì„¸ìš”. DBì‘ì—…í• ë•Œ ëŒ€í˜• ì‚¬ê³  ë‚ ìˆ˜ ìˆìŠµë‹ˆë‹¤. - by SungE.
 		fprintf(fp, "WHERE ItemID = %u\n\n", pItemDesc->m_nID);
 
 		/*
@@ -3445,8 +3445,8 @@ bool MMatchServer::CheckItemXML()
 	fclose(fp);
 
 	///////////////////////////////////////////////////////////////////////////////////////////////
-	// Ä³½¬¹Ù¿îÆ¼ ºÒ¹® ¸ğµç ¾ÆÀÌÅÛÀ» »óÁ¡¿¡ ¿Ã·Áº¼ ¼ö ÀÖ´Â shop.xmlÀÇ ´ëÃ¼ÆÄÀÏÀ» »ı¼ºÇÑ´Ù
-	// ¸ğµç ¾ÆÀÌÅÛ ½æ³×ÀÏ ÀÌ¹ÌÁö¸¦ °ÔÀÓ»ó¿¡¼­ È®ÀÎÇØº¼ ¼ö ÀÖµµ·Ï ÇÏ±â À§ÇÔÀÌ´Ù
+	// ìºì‰¬ë°”ìš´í‹° ë¶ˆë¬¸ ëª¨ë“  ì•„ì´í…œì„ ìƒì ì— ì˜¬ë ¤ë³¼ ìˆ˜ ìˆëŠ” shop.xmlì˜ ëŒ€ì²´íŒŒì¼ì„ ìƒì„±í•œë‹¤
+	// ëª¨ë“  ì•„ì´í…œ ì¸ë„¤ì¼ ì´ë¯¸ì§€ë¥¼ ê²Œì„ìƒì—ì„œ í™•ì¸í•´ë³¼ ìˆ˜ ìˆë„ë¡ í•˜ê¸° ìœ„í•¨ì´ë‹¤
 
 	fp = fopen("shop_allitemtest.xml", "wt");
 	if (fp)
@@ -3459,14 +3459,14 @@ bool MMatchServer::CheckItemXML()
 		{
 			id = itor->first;
 
-			// Á¦¿Ü ¾ÆÀÌÅÛµé
-			if (id == 51 ||					// ´ë°Ë
-				id == 10001 ||				// ½º³ªÀÌÆÛ ¶óÀÌÇÃ
-				(300000 <= id && id <= 399999) ||	// ¸ó½ºÅÍ ¹«±â ¹× GM »óÀÇ
-				(401000 <= id && id <= 499999) ||	// ÀÌº¥Æ® Æ¼ÄÏ
-				id == 700001 ||						// ÇÁ¸®¹Ì¾ö Æ¼ÄÏ
-				(80000 <= id && id <= 100000) ||	// ·Õ¹öÆ® Ä¿¹Â´ÏÆ¼ ¾Æ¹ÙÅ¸ ¾ÆÀÌÅÛ
-				id == 800001						// Å×½ºÆ® Ä³½¬ ¼Ò¸ğÇ°
+			// ì œì™¸ ì•„ì´í…œë“¤
+			if (id == 51 ||					// ëŒ€ê²€
+				id == 10001 ||				// ìŠ¤ë‚˜ì´í¼ ë¼ì´í”Œ
+				(300000 <= id && id <= 399999) ||	// ëª¬ìŠ¤í„° ë¬´ê¸° ë° GM ìƒì˜
+				(401000 <= id && id <= 499999) ||	// ì´ë²¤íŠ¸ í‹°ì¼“
+				id == 700001 ||						// í”„ë¦¬ë¯¸ì—„ í‹°ì¼“
+				(80000 <= id && id <= 100000) ||	// ë¡±ë²„íŠ¸ ì»¤ë®¤ë‹ˆí‹° ì•„ë°”íƒ€ ì•„ì´í…œ
+				id == 800001						// í…ŒìŠ¤íŠ¸ ìºì‰¬ ì†Œëª¨í’ˆ
 				)
 				continue;
 
@@ -3476,7 +3476,7 @@ bool MMatchServer::CheckItemXML()
 		{
 			id = itor->first;
 
-			// Á¦¿Ü ¾ÆÀÌÅÛ
+			// ì œì™¸ ì•„ì´í…œ
 			if (id == 210001) continue;
 
 			fprintf(fp, "\t<SELL itemid=\"%d\" />\n", id);
@@ -3490,7 +3490,7 @@ bool MMatchServer::CheckItemXML()
 
 }
 
-// sqlÆÄÀÏ »ı¼ºÀ» À§ÇØ¼­. °ÔÀÓÀ» À§ÇØ¼­ »ç¿ëµÇÁö´Â ¾ÊÀ½.
+// sqlíŒŒì¼ ìƒì„±ì„ ìœ„í•´ì„œ. ê²Œì„ì„ ìœ„í•´ì„œ ì‚¬ìš©ë˜ì§€ëŠ” ì•ŠìŒ.
 struct ix
 {
 	string id;
@@ -3540,7 +3540,7 @@ bool MMatchServer::CheckUpdateItemXML()
 			{
 				if (imName.end() != imName.find(szID))
 				{
-					ASSERT("Áßº¹");
+					ASSERT("ì¤‘ë³µ");
 					continue;
 				}
 
@@ -3553,7 +3553,7 @@ bool MMatchServer::CheckUpdateItemXML()
 			{
 				if (imDesc.end() != imDesc.find(szID))
 				{
-					ASSERT("Áßº¹");
+					ASSERT("ì¤‘ë³µ");
 					continue;
 				}
 
@@ -3564,7 +3564,7 @@ bool MMatchServer::CheckUpdateItemXML()
 			}
 			else
 			{
-				// ASSERT( 0 && "ÀÌ»óÇÏ´Ù...." );
+				// ASSERT( 0 && "ì´ìƒí•˜ë‹¤...." );
 			}
 		}
 	}
@@ -3686,8 +3686,8 @@ void MMatchServer::BroadCastDuelInterruptVictories(const MUID& chanID, const cha
 
 bool MMatchServer::InitScheduler()
 {
-	// ½ºÄÉÁì ¾÷µ¥ÀÌÆ®½Ã Ä¿¸àµå¸¦ Æ÷½ºÆ®ÇÏ±â À§ÇØ¼­,
-	//  MMatchServerÀÇ ÁÖ¼Ò¸¦ ÀÎÀÚ·Î ¹Ş¾Æ ¸â¹ö·Î ÀúÀåÇØµÒ.
+	// ìŠ¤ì¼€ì¥´ ì—…ë°ì´íŠ¸ì‹œ ì»¤ë©˜ë“œë¥¼ í¬ìŠ¤íŠ¸í•˜ê¸° ìœ„í•´ì„œ,
+	//  MMatchServerì˜ ì£¼ì†Œë¥¼ ì¸ìë¡œ ë°›ì•„ ë©¤ë²„ë¡œ ì €ì¥í•´ë‘ .
 	m_pScheduler = new MMatchScheduleMgr(this);
 	if (0 == m_pScheduler)
 		return false;
@@ -3698,10 +3698,10 @@ bool MMatchServer::InitScheduler()
 		return false;
 	}
 
-	// °Ë»ç ½Ã°£À» 10ÃÊ·Î ¼³Á¤. ÀÓ½Ã.
+	// ê²€ì‚¬ ì‹œê°„ì„ 10ì´ˆë¡œ ì„¤ì •. ì„ì‹œ.
 	m_pScheduler->SetUpdateTerm(10);
 
-	// »ó¼ÓÇÑ Å¬·¡½ºÀÇ ½ºÄÉÁì µî·Ï.
+	// ìƒì†í•œ í´ë˜ìŠ¤ì˜ ìŠ¤ì¼€ì¥´ ë“±ë¡.
 	if (!InitSubTaskSchedule()){
 		delete m_pScheduler;
 		m_pScheduler = 0;
@@ -3725,7 +3725,7 @@ bool MMatchServer::InitLocale()
 		return false;
 	}
 
-	MGetStringResManager()->Init("", MGetLocale()->GetCountry());	// ½ÇÇàÆÄÀÏ°ú °°Àº Æú´õ¿¡ xmlÆÄÀÏÀÌ ÀÖ´Ù.
+	MGetStringResManager()->Init("", MGetLocale()->GetCountry());	// ì‹¤í–‰íŒŒì¼ê³¼ ê°™ì€ í´ë”ì— xmlíŒŒì¼ì´ ìˆë‹¤.
 
 	return true;
 }
@@ -3737,7 +3737,7 @@ bool MMatchServer::InitCountryFilterDB()
 	BlockCountryCodeList bccl;
 	CustomIPList cil;
 
-	/* ½Ç½Ã°£À¸·Î cachingÇÏ±â·Î ÇÔ.
+	/* ì‹¤ì‹œê°„ìœ¼ë¡œ cachingí•˜ê¸°ë¡œ í•¨.
 	if( !GetDBMgr()->GetIPtoCountryList(icl) )
 	{
 	ASSERT( 0 && "Fail to init IPtoCountryList.\n" );
@@ -3816,9 +3816,9 @@ bool MMatchServer::CheckIsValidIP(const MUID& CommUID, const string& strIP, stri
 	switch (CheckIsValidCustomIP(CommUID, strIP, strCountryCode3, bUseFilter))
 	{
 	case CIS_INVALID:
-	{	// ¼­¹ö¿¡ ÇØ´ç IPÁ¤º¸°¡ ¾øÀ¸¸é
+	{	// ì„œë²„ì— í•´ë‹¹ IPì •ë³´ê°€ ì—†ìœ¼ë©´
 		switch (CheckIsNonBlockCountry(CommUID, strIP, strCountryCode3, bUseFilter))
-		{	// DB¿¡¼­ ÇØ´ç IP¸¦ Ã£´Â´Ù.
+		{	// DBì—ì„œ í•´ë‹¹ IPë¥¼ ì°¾ëŠ”ë‹¤.
 		case CCS_NONBLOCK:
 		{
 			return true;
@@ -3921,17 +3921,17 @@ const COUNT_CODE_STATUS MMatchServer::CheckIsNonBlockCountry(const MUID& CommUID
 		DWORD dwIPFrom = 0;
 		DWORD dwIPTo = 0;
 
-		// IP¸¦ Æ÷ÇÔÇÏ°í ÀÖ´Â ¹üÀ§ÀÇ Á¤º¸¸¦ DB¿¡¼­ »õ·Î °¡Á®¿È.
+		// IPë¥¼ í¬í•¨í•˜ê³  ìˆëŠ” ë²”ìœ„ì˜ ì •ë³´ë¥¼ DBì—ì„œ ìƒˆë¡œ ê°€ì ¸ì˜´.
 		if (GetDBMgr()->GetIPContryCode(strIP, dwIPFrom, dwIPTo, strCountryCode3))
 		{
-			// »õ·Î¿î IP¹üÀ§¸¦ ¸®½ºÆ®¿¡ Ãß°¡ ÇÔ.
+			// ìƒˆë¡œìš´ IPë²”ìœ„ë¥¼ ë¦¬ìŠ¤íŠ¸ì— ì¶”ê°€ í•¨.
 			if (!GetCountryFilter().AddIPtoCountry(dwIPFrom, dwIPTo, strCountryCode3))
 			{
 				mlog("MMatchServer::CheckIsNonBlockCountry - add new IPtoCountry(f:%u, t%u, c:%s) fail.\n",
 					dwIPFrom, dwIPTo, strCountryCode3.c_str());
 			}
 
-			// ÇØ´ç IP°¡ ºí·° ±¹°¡ÀÇ IPÀÎÁö °Ë»ç.
+			// í•´ë‹¹ IPê°€ ë¸”ëŸ­ êµ­ê°€ì˜ IPì¸ì§€ ê²€ì‚¬.
 			string strRoutingURL;
 			if (GetCountryFilter().IsNotBlockCode(strCountryCode3, strRoutingURL))
 				return CCS_NONBLOCK;
@@ -3978,8 +3978,8 @@ bool MMatchServer::InitEvent()
 	EventPtrVec EvnPtrVec;
 	if (!MMatchEventFactoryManager::GetInstance().GetEventList(MMatchEvent::GAME_TYPE_ALL, ET_CUSTOM_EVENT, EvnPtrVec))
 	{
-		ASSERT(0 && "ÀÌº¥Æ® ¸®½ºÆ® »ı¼º ½ÇÆĞ.\n");
-		mlog("MMatchServer::InitEvent - ¸®½ºÆ® »ı¼º ½ÇÆĞ.\n");
+		ASSERT(0 && "ì´ë²¤íŠ¸ ë¦¬ìŠ¤íŠ¸ ìƒì„± ì‹¤íŒ¨.\n");
+		mlog("MMatchServer::InitEvent - ë¦¬ìŠ¤íŠ¸ ìƒì„± ì‹¤íŒ¨.\n");
 		MMatchEventManager::ClearEventPtrVec(EvnPtrVec);
 		return false;
 	}
@@ -4013,8 +4013,8 @@ void MMatchServer::SendHShieldReqMsg()
 	{
 		MMatchObject* pObj = (MMatchObject*)((*i).second);
 
-		// ÀÌÀü ReqMsg¿¡ ´ëÇÑ ÀÀ´ä(m_bHShieldMsgRecved)ÀÌ ÀÖ´Â Å¬¶óÀÌ¾ğÆ®µé¿¡°Ô¸¸ º¸³½´Ù. ±×·¸Áö ¾ÊÀº °æ¿ì °ñÄ¡¾ÆÇÄ. »õ·Î º¸³Â´Âµ¥ ÀÌÀü ReqMsg¿¡ ´ëÇÑ ÀÀ´äÀÌ ¿Â´Ù´ø°¡..
-		if (pObj->GetUID() < MUID(0, 3) || !pObj->GetHShieldMsgRecved()) continue;	// MUID·Î ClientÀÎÁö ÆÇº°ÇÒ¼ö ÀÖ´Â ÄÚµå ÇÊ¿äÇÔ
+		// ì´ì „ ReqMsgì— ëŒ€í•œ ì‘ë‹µ(m_bHShieldMsgRecved)ì´ ìˆëŠ” í´ë¼ì´ì–¸íŠ¸ë“¤ì—ê²Œë§Œ ë³´ë‚¸ë‹¤. ê·¸ë ‡ì§€ ì•Šì€ ê²½ìš° ê³¨ì¹˜ì•„í””. ìƒˆë¡œ ë³´ëƒˆëŠ”ë° ì´ì „ ReqMsgì— ëŒ€í•œ ì‘ë‹µì´ ì˜¨ë‹¤ë˜ê°€..
+		if (pObj->GetUID() < MUID(0, 3) || !pObj->GetHShieldMsgRecved()) continue;	// MUIDë¡œ Clientì¸ì§€ íŒë³„í• ìˆ˜ ìˆëŠ” ì½”ë“œ í•„ìš”í•¨
 
 		unsigned char* pbyReqMsg = pObj->GetHShieldInfo()->m_pbyReqMsg;
 		unsigned char* pbyReqInfo = pObj->GetHShieldInfo()->m_pbyReqInfo;
@@ -4022,8 +4022,8 @@ void MMatchServer::SendHShieldReqMsg()
 		memset(pbyReqMsg, 0, sizeof(pbyReqMsg));
 		memset(pbyReqInfo, 0, sizeof(pbyReqInfo));
 
-		// ÀÌ °æ¿ì´Â ¾Õ¿¡¼­ÀÇ AnalyzeGuidAckMsg¿¡¼­ ¿¡·¯°¡ ³µÁö¸¸ Á¢¼ÓÀÌ ²÷±â±â Àü¿¡ Å¸ÀÌ¸Ó Å¸ÀÌ¹ÖÀÌ ¸Â¾Æ ÀÌ ·çÆ¾ÀÌ È£ÃâµÇ´Â °æ¿ìÀÌ´Ù.
-		// ¾îÂ÷ÇÇ ÇÙ ÆÇÁ¤ ³µÀ¸´Ï ¿©±â¼­ ºüÁ®³ª°£´Ù.
+		// ì´ ê²½ìš°ëŠ” ì•ì—ì„œì˜ AnalyzeGuidAckMsgì—ì„œ ì—ëŸ¬ê°€ ë‚¬ì§€ë§Œ ì ‘ì†ì´ ëŠê¸°ê¸° ì „ì— íƒ€ì´ë¨¸ íƒ€ì´ë°ì´ ë§ì•„ ì´ ë£¨í‹´ì´ í˜¸ì¶œë˜ëŠ” ê²½ìš°ì´ë‹¤.
+		// ì–´ì°¨í”¼ í•µ íŒì • ë‚¬ìœ¼ë‹ˆ ì—¬ê¸°ì„œ ë¹ ì ¸ë‚˜ê°„ë‹¤.
 		if (!pObj->GetHShieldInfo()->m_bGuidAckPass)
 		{
 			//			LOG(LOG_FILE, "%s's CrcInfo is NULL.", pObj->GetAccountName());
@@ -4045,7 +4045,7 @@ void MMatchServer::SendHShieldReqMsg()
 		pSendCmd->m_Receiver = pObj->GetUID();
 		Post(pSendCmd);
 
-		pObj->SetHShieldMsgRecved(false);	// »õ·Î º¸³ÂÀ¸´Ï ÃÊ±âÈ­ÇØ¾ßÁö
+		pObj->SetHShieldMsgRecved(false);	// ìƒˆë¡œ ë³´ëƒˆìœ¼ë‹ˆ ì´ˆê¸°í™”í•´ì•¼ì§€
 		MEraseBlobArray(pBlob);
 		pCommand->ClearParam(1);
 	}
@@ -4169,14 +4169,14 @@ void MMatchServer::MakeBattleTimeRewardDescriptionMap(vector<MMatchBRDescription
 {
 	MMatchBRDescriptionMap::iterator iter;
 
-	// 1. Description »ğÀÔÇÏ±â
+	// 1. Description ì‚½ì…í•˜ê¸°
 	for (int i = 0; i < (int)vBattletimeRewardDescription.size(); i++)
 	{
 		MMatchBRDescription* pDesc = vBattletimeRewardDescription[i];
 		BattletimeRewardDescriptionMap.insert(pair<int, MMatchBRDescription*>(pDesc->GetBRID(), pDesc));
 	}
 
-	// 2. ÇØ´ç Description¿¡ ¸Â´Â RewardItem »ğÀÔÇÏ±â
+	// 2. í•´ë‹¹ Descriptionì— ë§ëŠ” RewardItem ì‚½ì…í•˜ê¸°
 	for (int i = 0; i < (int)vBattletimeRewardItem.size(); i++)
 	{
 		MMatchBRItem* pRewardItem = vBattletimeRewardItem[i];
@@ -4189,7 +4189,7 @@ void MMatchServer::MakeBattleTimeRewardDescriptionMap(vector<MMatchBRDescription
 		}
 	}
 
-	// 3. ÀÌ»óÇÑ Description »©ÁÖ±â
+	// 3. ì´ìƒí•œ Description ë¹¼ì£¼ê¸°
 	for (iter = BattletimeRewardDescriptionMap.begin(); iter != BattletimeRewardDescriptionMap.end();)
 	{
 		MMatchBRDescription* pDesc = iter->second;
@@ -4205,7 +4205,7 @@ void MMatchServer::MakeBattleTimeRewardDescriptionMap(vector<MMatchBRDescription
 		iter++;
 	}
 
-	// 4. CRC32 ¸¸µé¾îÁÖ±á
+	// 4. CRC32 ë§Œë“¤ì–´ì£¼ê¸”
 	BattletimeRewardDescriptionMap.MakeCRC32();
 }
 
@@ -4214,7 +4214,7 @@ void MMatchServer::OnAsyncResponse_GetBR_Description(MAsyncJob *pJobResult)
 	MAsyncDBJob_GetBattleTimeRewardDescription* pJob = (MAsyncDBJob_GetBattleTimeRewardDescription*)pJobResult;
 
 	if (MASYNC_RESULT_SUCCEED != pJob->GetResult()) {
-		mlog("MMatchServer::OnAsyncResponse_GetBR_Description - ½ÇÆĞ\n");
+		mlog("MMatchServer::OnAsyncResponse_GetBR_Description - ì‹¤íŒ¨\n");
 		return;
 	}
 
@@ -4229,7 +4229,7 @@ void MMatchServer::OnAsyncResponse_GetCharBRInfo(MAsyncJob *pJobResult)
 	MAsyncDBJob_GetCharBRInfo* pJob = (MAsyncDBJob_GetCharBRInfo*)pJobResult;
 
 	if (MASYNC_RESULT_SUCCEED != pJob->GetResult()) {
-		mlog("MMatchServer::OnAsyncResponse_GetCharBRInfo - ½ÇÆĞ\n");
+		mlog("MMatchServer::OnAsyncResponse_GetCharBRInfo - ì‹¤íŒ¨\n");
 		return;
 	}
 
@@ -4247,7 +4247,7 @@ void MMatchServer::OnAsyncResponse_GetCharBRInfo(MAsyncJob *pJobResult)
 
 #ifdef _DEBUG
 
-	mlog("CID(%d), ÀÇ BR Info(%d, %d, %d, %d)°¡ »ğÀÔµÇ¾ú½À´Ï´Ù.\n", pJob->GetCID(), pJob->GetCharBRInfo().GetBRID(), 
+	mlog("CID(%d), ì˜ BR Info(%d, %d, %d, %d)ê°€ ì‚½ì…ë˜ì—ˆìŠµë‹ˆë‹¤.\n", pJob->GetCID(), pJob->GetCharBRInfo().GetBRID(), 
 		pJob->GetCharBRInfo().GetBRTID(), pJob->GetCharBRInfo().GetBattleTime(), pJob->GetCharBRInfo().GetKillCount());
 
 #endif
@@ -4259,7 +4259,7 @@ void MMatchServer::OnAsyncResponse_UpdateCharBRInfo(MAsyncJob *pJobResult)
 	MAsyncDBJob_UpdateCharBRInfo* pJob = (MAsyncDBJob_UpdateCharBRInfo*)pJobResult;
 
 	if (MASYNC_RESULT_SUCCEED != pJob->GetResult()) {
-		mlog("MMatchServer::OnAsyncResponse_UpdateCharBRInfo - ½ÇÆĞ\n");
+		mlog("MMatchServer::OnAsyncResponse_UpdateCharBRInfo - ì‹¤íŒ¨\n");
 		return;
 	}
 }
@@ -4269,7 +4269,7 @@ void MMatchServer::OnAsyncResponse_RewardCharBR(MAsyncJob *pJobResult)
 	MAsyncDBJob_RewardCharBR* pJob = (MAsyncDBJob_RewardCharBR*)pJobResult;
 
 	if (MASYNC_RESULT_SUCCEED != pJob->GetResult()) {
-		mlog("MMatchServer::OnAsyncResponse_RewardCharBR - ½ÇÆĞ\n");
+		mlog("MMatchServer::OnAsyncResponse_RewardCharBR - ì‹¤íŒ¨\n");
 		return;
 	}
 
@@ -4456,7 +4456,7 @@ void MMatchServer::CheckMemoryCorruption()
 #ifdef _CHECK_MEMORY_CORRUPTION
 	if (_CrtCheckMemory() != 0) return;
 
-	// ¹®Á¦°¡ ÀÖÀ¸¹Ç·Î ´ıÇÁ¸¦ ³²±ä´Ù
+	// ë¬¸ì œê°€ ìˆìœ¼ë¯€ë¡œ ë¤í”„ë¥¼ ë‚¨ê¸´ë‹¤
 	mlog("CheckMemoryCorruption...throw...");
 	throw "heap corruption";
 #endif
@@ -4484,3 +4484,5 @@ void MMatchServer::Log(unsigned int nLogLevel, const char* szLog)
 		mlog(szTemp);
 	}
 	}
+
+#test
